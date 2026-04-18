@@ -7,7 +7,15 @@ import { Counter } from '@/components/ui/Counter'
 import { RevealText } from '@/components/ui/RevealText'
 import { fadeUp, stagger } from '@/lib/animations'
 
-const CARDS = [
+type Card = {
+  num: string
+  Icon: typeof Watch
+  name: string
+  problem: string
+  stat: { to: number; prefix?: string; suffix?: string; label: string }
+}
+
+const CARDS: Card[] = [
   {
     num: '01',
     Icon: Watch,
@@ -40,7 +48,7 @@ const CARDS = [
       'No machine-readable pricing corpus exists at scale. Condition, provenance, and cultural moment interact unpredictably.',
     stat: { to: 0, prefix: '~$', label: 'Structured price data at scale' },
   },
-] as const
+]
 
 export function DataProblem() {
   const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true })
