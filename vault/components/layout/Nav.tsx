@@ -5,12 +5,12 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { cn } from '@/lib/utils'
 import { useContactModal } from '@/components/ui/ModalProvider'
 
-const LINKS = [
+const LINKS: { label: string; href: string; modal?: boolean }[] = [
   { label: 'The Gap', href: '#gap' },
   { label: 'Product', href: '#product' },
   { label: 'Model', href: '#model' },
   { label: 'Invest', href: '#invest', modal: true },
-] as const
+]
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false)
