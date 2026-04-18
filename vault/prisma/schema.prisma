@@ -1,0 +1,47 @@
+// Vault — Database Schema
+// PostgreSQL via Prisma. Works with Neon, Supabase, Railway.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model WaitlistEntry {
+  id         String   @id @default(cuid())
+  email      String   @unique
+  source     String   @default("homepage")
+  categories String[] // e.g. ["watches", "jewellery"]
+  createdAt  DateTime @default(now())
+  emailSent  Boolean  @default(false)
+
+  @@index([createdAt])
+}
+
+model ContactSubmission {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  company   String?
+  type      String   // "investor" | "partner" | "press"
+  message   String
+  createdAt DateTime @default(now())
+  read      Boolean  @default(false)
+
+  @@index([createdAt])
+  @@index([type])
+}
+
+model PageEvent {
+  id        String   @id @default(cuid())
+  event     String   // "page_view" | "cta_click" | "section_view"
+  section   String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@index([event])
+  @@index([createdAt])
+}

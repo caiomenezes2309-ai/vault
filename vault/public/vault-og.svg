@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!--
+    VAULT — Open Graph image
+    Rendered at 1200×630. Pure SVG so the brand always crisp; convert to PNG
+    for social networks that don't accept SVG (most do now, but Next.js can
+    render this via next/og or a sharp pipeline if needed).
+  -->
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="75%" r="60%">
+      <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.04"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#1A2B1F"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect width="1200" height="630" filter="url(#grain)" opacity="0.6"/>
+
+  <!-- Ghost wordmark bottom-right -->
+  <text x="1180" y="700" font-family="Georgia, 'Cormorant Garamond', serif" font-weight="300"
+    font-size="420" fill="#C9A84C" fill-opacity="0.06" text-anchor="end" letter-spacing="-18">
+    VAULT
+  </text>
+
+  <!-- Eyebrow -->
+  <text x="80" y="130" font-family="'Syne', ui-sans-serif, sans-serif" font-weight="500"
+    font-size="16" fill="#C9A84C" letter-spacing="6">
+    COLLECTION INTELLIGENCE · SEED 2026
+  </text>
+
+  <!-- Wordmark -->
+  <text x="80" y="310" font-family="Georgia, 'Cormorant Garamond', serif" font-weight="300"
+    font-size="180" fill="#FDFCF8" letter-spacing="-4">
+    VAULT
+  </text>
+
+  <!-- Tagline -->
+  <text x="80" y="390" font-family="Georgia, 'Cormorant Garamond', serif" font-weight="400"
+    font-style="italic" font-size="36" fill="#B8CFBA" fill-opacity="0.8">
+    Know what your collection
+  </text>
+  <text x="80" y="440" font-family="Georgia, 'Cormorant Garamond', serif" font-weight="400"
+    font-style="italic" font-size="36" fill="#B8CFBA" fill-opacity="0.8">
+    is worth today.
+  </text>
+
+  <!-- Bottom rule -->
+  <line x1="80" y1="540" x2="1120" y2="540" stroke="#C9A84C" stroke-opacity="0.25" stroke-width="1"/>
+
+  <!-- Bottom stats -->
+  <text x="80" y="580" font-family="'Syne', ui-sans-serif, sans-serif" font-weight="500"
+    font-size="14" fill="#7A9E82" letter-spacing="3">
+    $360B MARKET
+  </text>
+  <text x="380" y="580" font-family="'Syne', ui-sans-serif, sans-serif" font-weight="500"
+    font-size="14" fill="#7A9E82" letter-spacing="3">
+    14 INSURER PARTNERS
+  </text>
+  <text x="740" y="580" font-family="'Syne', ui-sans-serif, sans-serif" font-weight="500"
+    font-size="14" fill="#7A9E82" letter-spacing="3">
+    ZERO CROSS-CATEGORY PLATFORMS
+  </text>
+</svg>

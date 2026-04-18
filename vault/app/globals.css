@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ══════════════════════════════════════════════════════════════════════
+   VAULT — DESIGN TOKENS
+   ══════════════════════════════════════════════════════════════════════ */
+:root {
+  --forest:      #1A2B1F;
+  --forest-mid:  #243527;
+  --forest-lo:   #2E4235;
+  --moss:        #3B5343;
+  --sage:        #7A9E82;
+  --sage-pale:   #B8CFBA;
+  --parchment:   #F0EAD6;
+  --cream:       #FAF7F0;
+  --gold:        #C9A84C;
+  --gold-dim:    #967831;
+  --gold-pale:   #EDD98A;
+  --onyx:        #0E0E0B;
+  --ink:         #1C1C17;
+  --warm-gray:   #8C8678;
+  --warm-light:  #C4BDB0;
+  --off-white:   #FDFCF8;
+  --red-flaw:    #B03030;
+  --amber-flaw:  #B07020;
+  --green-ans:   #2E5A34;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   BASE
+   ══════════════════════════════════════════════════════════════════════ */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--forest);
+  color: var(--off-white);
+  font-family: var(--font-cormorant), Georgia, 'Times New Roman', serif;
+  font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--forest);
+}
+
+/* Hide system cursor on fine-pointer devices — our custom cursor takes over. */
+@media (pointer: fine) {
+  html,
+  html * {
+    cursor: none !important;
+  }
+}
+
+/* Re-enable real cursor for text inputs so caret is visible. */
+@media (pointer: fine) {
+  input,
+  textarea,
+  select,
+  [contenteditable='true'] {
+    cursor: text !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   FOCUS STATES — gold ring, offset, no default outline
+   ══════════════════════════════════════════════════════════════════════ */
+*:focus {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   REDUCED MOTION
+   ══════════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   TYPOGRAPHY DEFAULTS
+   ══════════════════════════════════════════════════════════════════════ */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.font-syne {
+  font-feature-settings: 'ss01' 1;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   LINK UNDERLINE HELPER (used in Nav)
+   ══════════════════════════════════════════════════════════════════════ */
+.nav-link {
+  position: relative;
+  display: inline-block;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   INPUT RESET — minimal, brand-aligned
+   ══════════════════════════════════════════════════════════════════════ */
+input, textarea, select, button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--warm-gray);
+  font-style: italic;
+  opacity: 1;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: inherit;
+  -webkit-box-shadow: 0 0 0 1000px transparent inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   SCROLLBAR — thin, dark, unobtrusive
+   ══════════════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--onyx);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--moss);
+  border: 2px solid var(--onyx);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-dim);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   SECTION HAIRLINES — for dark backgrounds
+   ══════════════════════════════════════════════════════════════════════ */
+.hairline-gold {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(201, 168, 76, 0.3) 20%,
+    rgba(201, 168, 76, 0.3) 80%,
+    transparent 100%
+  );
+  height: 1px;
+}
